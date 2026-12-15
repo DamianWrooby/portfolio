@@ -43,7 +43,6 @@ const FourtyFour = styled.div`
 const NotFoundPage = () => (
 	<NavigationProvider>
 		<Layout>
-			<Seo title="404: Nie znaleziono" />
 			<Navigation lang="pl" />
 			<PageTemplate>
 				<StyledContent>
@@ -55,5 +54,7 @@ const NotFoundPage = () => (
 		</Layout>
 	</NavigationProvider>
 );
+
+export const Head = () => <Seo title="404: Nie znaleziono" />;
 
 export default NotFoundPage;

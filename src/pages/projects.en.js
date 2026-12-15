@@ -96,7 +96,6 @@ const ProjectsIndex = () => {
 	return (
 		<NavigationProvider>
 			<Layout>
-				<Seo title="Side projects | Damian Wróblewski | Frontend Developer" />
 				<Navigation lang="en" />
 				<PageTemplate>
 					<div>
@@ -120,5 +119,7 @@ const ProjectsIndex = () => {
 		</NavigationProvider>
 	);
 };
+
+export const Head = () => <Seo title="Side projects | Damian Wróblewski | Frontend Developer" />;
 
 export default ProjectsIndex;

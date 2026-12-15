@@ -126,8 +126,6 @@ const WebsiteTemplate = ({ data }) => {
 	const contentRef = useRef(null);
 	const website = data.contentfulWebsite;
 	const language = website.language;
-	const titleSufix =
-		language === 'en' ? ' | Web design' : ` | Projekt strony internetowej`;
 
 	const scopeList = website.scopeOfWork.map(el => {
 		return <ScopeItem key={el}>{el}</ScopeItem>;
@@ -166,11 +164,6 @@ const WebsiteTemplate = ({ data }) => {
 	return (
 		<NavigationProvider>
 			<Layout>
-				<Seo
-					title={`${website.title}${titleSufix}`}
-					lang={language}
-					image={website.screenshot.file.url}
-				/>
 				<Navigation lang={website.language} />
 				<main>
 					<ArticleContent>
@@ -255,6 +248,19 @@ export const pageQuery = graphql`
 
 WebsiteTemplate.propTypes = {
 	data: PropTypes.object.isRequired,
+};
+
+export const Head = ({ data }) => {
+	const website = data.contentfulWebsite;
+	const titleSufix =
+		website.language === 'en' ? ' | Web design' : ` | Projekt strony internetowej`;
+	return (
+		<Seo
+			title={`${website.title}${titleSufix}`}
+			lang={website.language}
+			image={website.screenshot.file.url}
+		/>
+	);
 };
 
 export default WebsiteTemplate;

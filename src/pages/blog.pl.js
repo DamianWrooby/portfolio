@@ -111,11 +111,6 @@ const BlogIndex = () => {
 	return (
 		<NavigationProvider>
 			<Layout>
-				<Seo
-					title="Artykuły blogowe | Damian Wróblewski | Frontend Developer"
-					description="Interesuje cię świat aplikacji webowych? Sprawdź co nowego na frontendowym blogu!"
-					lang="pl"
-				/>
 				<Navigation lang="pl" />
 				<PageTemplate>
 					<div>
@@ -145,5 +140,7 @@ const BlogIndex = () => {
 		</NavigationProvider>
 	);
 };
+
+export const Head = () => <Seo title="Artykuły blogowe | Damian Wróblewski | Frontend Developer" description="Interesuje cię świat aplikacji webowych? Sprawdź co nowego na frontendowym blogu!" lang="pl" />;
 
 export default BlogIndex;

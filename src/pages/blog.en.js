@@ -111,7 +111,6 @@ const BlogIndex = () => {
 	return (
 		<NavigationProvider>
 			<Layout>
-				<Seo title="Blog articles | Damian Wróblewski | Frontend Developer" />
 				<Navigation lang="en" />
 				<PageTemplate>
 					<div>
@@ -141,5 +140,7 @@ const BlogIndex = () => {
 		</NavigationProvider>
 	);
 };
+
+export const Head = () => <Seo title="Blog articles | Damian Wróblewski | Frontend Developer" />;
 
 export default BlogIndex;

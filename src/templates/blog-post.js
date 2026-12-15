@@ -86,11 +86,6 @@ const BlogPost = ({ data }) => {
 	return (
 		<NavigationProvider>
 			<Layout>
-				<Seo
-					title={`${post.title} | Blog`}
-					lang={post.language}
-					image={post.image.file.url}
-				/>
 				<Navigation lang={post.language} />
 				<main>
 					<ArticleContent>
@@ -156,6 +151,17 @@ export const pageQuery = graphql`
 
 BlogPost.propTypes = {
 	data: PropTypes.object.isRequired,
+};
+
+export const Head = ({ data }) => {
+	const post = data.contentfulBlogPost;
+	return (
+		<Seo
+			title={`${post.title} | Blog`}
+			lang={post.language}
+			image={post.image.file.url}
+		/>
+	);
 };
 
 export default BlogPost;

@@ -1,8 +1,8 @@
 import { graphql, useStaticQuery } from "gatsby";
 import PropTypes from "prop-types";
 import React from "react";
-import { Helmet } from "react-helmet";
 
+// Rendered from a page's `export const Head` (Gatsby Head API).
 function Seo({ description = "", lang = "en", meta = [], title, image: metaImage }) {
 	const { site, preview } = useStaticQuery(
 		graphql`
@@ -28,75 +28,47 @@ function Seo({ description = "", lang = "en", meta = [], title, image: metaImage
 		`
 	);
 
+	const siteTitle = site.siteMetadata.title;
 	const metaDescription = description || site.siteMetadata.description;
 
 	const {
 		childImageSharp: { fluid: defaultImage },
 	} = preview;
 
+	// Contentful returns protocol-relative URLs ("//images.ctfassets.net/...").
 	const image = metaImage
-		? `http:${metaImage}`
+		? `https:${metaImage}`
 		: `${site.siteMetadata.siteUrl}${defaultImage.src}`;
 
-	return (
-		<Helmet
-			htmlAttributes={{
-				lang,
-			}}
-			title={title}
-			titleTemplate={`%s | ${site.siteMetadata.title}`}
-			meta={[
-				{
-					name: `description`,
-					content: metaDescription,
-				},
-				{
-					name: `theme-color`,
-					content: site.siteMetadata.themeColor,
-				},
-				{
-					name: "keywords",
-					content: site.siteMetadata.keywords.join(","),
-				},
-				{
-					property: `og:title`,
-					content: title,
-				},
-				{
-					property: "og:image",
-					content: image,
-				},
-				{
-					property: `og:description`,
-					content: metaDescription,
-				},
-				{
-					property: `og:type`,
-					content: `website`,
-				},
+	// Many page titles already end with the site name; don't append it twice.
+	const fullTitle = title.endsWith(siteTitle) ? title : `${title} | ${siteTitle}`;
 
-				{
-					name: `twitter:card`,
-					content: `summary`,
-				},
-				{
-					name: `twitter:creator`,
-					content: site.siteMetadata.author,
-				},
-				{
-					name: `twitter:title`,
-					content: title,
-				},
-				{
-					name: `twitter:description`,
-					content: metaDescription,
-				},
-				{
-					name: `google-site-verification`,
-					content: `g8Rk4od0pwwvsr8uyAce569jOBDAjJZauJ-EhIP93s4`,
-				},
-			].concat(meta)}
-		/>
+	const metaTags = [
+		{ name: `description`, content: metaDescription },
+		{ name: `theme-color`, content: site.siteMetadata.themeColor },
+		{ name: `keywords`, content: site.siteMetadata.keywords.join(",") },
+		{ property: `og:title`, content: title },
+		{ property: `og:image`, content: image },
+		{ property: `og:description`, content: metaDescription },
+		{ property: `og:type`, content: `website` },
+		{ name: `twitter:card`, content: `summary` },
+		{ name: `twitter:creator`, content: site.siteMetadata.author },
+		{ name: `twitter:title`, content: title },
+		{ name: `twitter:description`, content: metaDescription },
+		{
+			name: `google-site-verification`,
+			content: `g8Rk4od0pwwvsr8uyAce569jOBDAjJZauJ-EhIP93s4`,
+		},
+	].concat(meta);
+
+	return (
+		<>
+			<html lang={lang} />
+			<title>{fullTitle}</title>
+			{metaTags.map((tag) => (
+				<meta key={tag.name || tag.property} {...tag} />
+			))}
+		</>
 	);
 }
 

@@ -27,7 +27,6 @@ module.exports = {
 				defer: false,
 			},
 		},
-		`gatsby-plugin-react-helmet`,
 		{
 			resolve: `gatsby-source-filesystem`,
 			options: {
