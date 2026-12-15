@@ -2,7 +2,7 @@ import PropTypes from "prop-types";
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import styled from "styled-components";
-import Lottie from "react-lottie";
+import { Lottie } from "lottie-react";
 
 const Wrapper = styled.div`
   max-width: 90vw;
@@ -27,18 +27,15 @@ const LottieAnimation = ({ animationData, width = 400, height = 400 }) => {
     });
   }, []);
 
-  const defaultOptions = {
-    loop: true,
-    autoplay: true,
-    animationData: animationData,
-    rendererSettings: {
-      preserveAspectRatio: "xMidYMid slice",
-    },
-  };
-
   return (
     <Wrapper ref={AnimationRef}>
-      <Lottie options={defaultOptions} width={width} height={height} />
+      <Lottie
+        src={animationData}
+        loop
+        autoplay
+        rendererSettings={{ preserveAspectRatio: "xMidYMid slice" }}
+        style={{ width, height }}
+      />
     </Wrapper>
   );
 };
