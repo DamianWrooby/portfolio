@@ -8,7 +8,7 @@
 		"ajv": "^8.20.0",
 		"babel-plugin-styled-components": "^2.4.0",
 		"caniuse-lite": "^1.0.30001834",
-		"firebase": "^12.19.0",
+		"firebase": "^13.5.1",
 		"formik": "^2.4.9",
 		"gatsby": "^5.16.1",
 		"gatsby-background-image": "^1.6.0",
