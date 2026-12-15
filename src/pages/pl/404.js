@@ -55,6 +55,6 @@ const NotFoundPage = () => (
 	</NavigationProvider>
 );
 
-export const Head = () => <Seo title="404: Nie znaleziono" />;
+export const Head = () => <Seo title="404: Nie znaleziono" lang="pl" />;
 
 export default NotFoundPage;

@@ -35,6 +35,9 @@ describe("page Head exports", () => {
 		["../pages/404", { title: "404: Not found" }],
 		["../pages/blog.en", { title: "Blog articles | Damian Wróblewski | Frontend Developer" }],
 		["../pages/blog.pl", { title: "Artykuły blogowe | Damian Wróblewski | Frontend Developer", lang: "pl" }],
+		["../pages/pl/404", { title: "404: Nie znaleziono", lang: "pl" }],
+		["../pages/projects.pl", { lang: "pl" }],
+		["../pages/websites.pl", { title: "Projekty stron internetowych | Damian Wróblewski | Frontend Developer", lang: "pl" }],
 	])("%s exports Head with the right Seo props", (path, expected) => {
 		const { Head } = require(path);
 		expect(seoPropsOf(Head)).toMatchObject(expected);

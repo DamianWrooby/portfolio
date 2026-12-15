@@ -120,6 +120,6 @@ const ProjectsIndex = () => {
 	);
 };
 
-export const Head = () => <Seo title="Side projects | Damian Wróblewski | Frontend Developer" />;
+export const Head = () => <Seo title="Side projects | Damian Wróblewski | Frontend Developer" lang="pl" />;
 
 export default ProjectsIndex;

@@ -120,6 +120,6 @@ const WebsitesIndex = () => {
 	);
 };
 
-export const Head = () => <Seo title="Projekty stron internetowych | Damian Wróblewski | Frontend Developer" />;
+export const Head = () => <Seo title="Projekty stron internetowych | Damian Wróblewski | Frontend Developer" lang="pl" />;
 
 export default WebsitesIndex;
