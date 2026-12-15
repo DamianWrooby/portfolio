@@ -50,7 +50,7 @@
 	"devDependencies": {
 		"@babel/plugin-syntax-jsx": "^7.29.17",
 		"@testing-library/dom": "^10.4.2",
-		"@testing-library/jest-dom": "^6.9.1",
+		"@testing-library/jest-dom": "^8.0.0",
 		"@testing-library/react": "^16.3.3",
 		"acorn": "^8.19.2",
 		"babel-jest": "^30.5.2",
@@ -63,7 +63,7 @@
 		"postcss": "^8.5.35",
 		"prettier": "^3.10.3",
 		"prettier-plugin-import-sort": "^0.0.7",
-		"react-refresh": "^0.18.0",
+		"react-refresh": "^0.19.0",
 		"react-test-renderer": "^19.3.1"
 	},
 	"keywords": [
