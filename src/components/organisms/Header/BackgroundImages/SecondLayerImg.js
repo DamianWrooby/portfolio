@@ -1,32 +1,13 @@
 import { graphql, useStaticQuery } from 'gatsby';
-import { GatsbyImage, getImage } from 'gatsby-plugin-image';
-import React, { useCallback, useEffect, useState } from 'react';
-import useMedia from 'use-media';
+import { getImage } from 'gatsby-plugin-image';
+import React from 'react';
 
-import debounce from '../../../../utils/debounce';
+import LayerImage from './LayerImage';
 
 // Revealed by the header scroll timeline, so it must be decoded before the
-// animation runs rather than lazily on scroll.
+// animation runs rather than lazily on scroll. contain/cover comes from CSS in
+// LayerImage; `sizes` as in FirstLayerImg (3:2 image covering a 100vh layer).
 const SecondLayerImg = ({ className }) => {
-	const [objectFit, setObjectFit] = useState('contain');
-	const isWideScreen = useMedia({ minWidth: '1200px' });
-
-	const setBackground = useCallback(
-		debounce(() => {
-			setObjectFit(isWideScreen ? 'contain' : 'cover');
-		}, 100),
-		[isWideScreen],
-	);
-
-	useEffect(() => {
-		setBackground();
-	}, [objectFit]);
-
-	useEffect(() => {
-		window.addEventListener('resize', setBackground);
-		return () => window.removeEventListener('resize', setBackground);
-	}, [setBackground]);
-
 	const data = useStaticQuery(graphql`
 		query {
 			robotFace: file(relativePath: { eq: "header-1.png" }) {
@@ -36,6 +17,7 @@ const SecondLayerImg = ({ className }) => {
 						layout: FULL_WIDTH
 						placeholder: NONE
 						formats: [AUTO, WEBP, AVIF]
+						sizes: "(min-aspect-ratio: 3/2) 100vw, 150vh"
 					)
 				}
 			}
@@ -45,14 +27,12 @@ const SecondLayerImg = ({ className }) => {
 	const image = getImage(data.robotFace);
 
 	return (
-		<GatsbyImage
+		<LayerImage
 			className={className}
 			image={image}
 			alt=""
 			role="presentation"
 			loading="eager"
-			objectFit={objectFit}
-			objectPosition="left"
 			style={{ width: '100%', height: '100%' }}
 		/>
 	);

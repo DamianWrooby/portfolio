@@ -1,9 +1,8 @@
 import { graphql, useStaticQuery } from 'gatsby';
-import { GatsbyImage, getImage } from 'gatsby-plugin-image';
-import React, { useCallback, useEffect, useState } from 'react';
-import useMedia from 'use-media';
+import { getImage } from 'gatsby-plugin-image';
+import React from 'react';
 
-import debounce from '../../../../utils/debounce';
+import LayerImage from './LayerImage';
 
 // Hero layer, so it is the LCP element: loaded eagerly and never lazy.
 // Unlike the other two layers this uses a BLURRED placeholder: GatsbyImage
@@ -13,27 +12,10 @@ import debounce from '../../../../utils/debounce';
 // keep NONE because GSAP holds them at opacity 0 until the scroll scene runs,
 // long after JS has loaded, so a placeholder there is only wasted bytes.
 // Migrated off gatsby-background-image (unmaintained, declares gatsby ^2-^4).
-// The old `backgroundSize` now drives `objectFit` on the underlying <img>.
+// contain/cover now comes from CSS in LayerImage. `sizes` matches the drawn
+// width: the 3:2 image covers a 100vh layer, so on screens narrower than 3:2
+// it is drawn 150vh wide, wider than the viewport.
 const FirstLayerImg = ({ className }) => {
-	const [objectFit, setObjectFit] = useState('contain');
-	const isWideScreen = useMedia({ minWidth: '1200px' });
-
-	const setBackground = useCallback(
-		debounce(() => {
-			setObjectFit(isWideScreen ? 'contain' : 'cover');
-		}, 100),
-		[isWideScreen],
-	);
-
-	useEffect(() => {
-		setBackground();
-	}, [objectFit]);
-
-	useEffect(() => {
-		window.addEventListener('resize', setBackground);
-		return () => window.removeEventListener('resize', setBackground);
-	}, [setBackground]);
-
 	const data = useStaticQuery(graphql`
 		query {
 			realFace: file(relativePath: { eq: "first-layer.png" }) {
@@ -43,6 +25,7 @@ const FirstLayerImg = ({ className }) => {
 						layout: FULL_WIDTH
 						placeholder: BLURRED
 						formats: [AUTO, WEBP, AVIF]
+						sizes: "(min-aspect-ratio: 3/2) 100vw, 150vh"
 					)
 				}
 			}
@@ -52,14 +35,12 @@ const FirstLayerImg = ({ className }) => {
 	const image = getImage(data.realFace);
 
 	return (
-		<GatsbyImage
+		<LayerImage
 			className={className}
 			image={image}
 			alt=""
 			role="presentation"
 			loading="eager"
-			objectFit={objectFit}
-			objectPosition="left"
 			style={{ width: '100%', height: '100%' }}
 		/>
 	);
