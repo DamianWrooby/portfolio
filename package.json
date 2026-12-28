@@ -51,7 +51,7 @@
 	],
 	"license": "0BSD",
 	"engines": {
-		"node": ">=22"
+		"node": ">=24.12"
 	},
 	"scripts": {
 		"build": "gatsby build",

@@ -1,6 +1,7 @@
-# Node 22 LTS: Gatsby 5 requires >=18, and @testing-library/jest-dom 7
-# requires >=22. Kept in step with .nvmrc and package.json engines.
-FROM node:22-alpine AS builder
+# Node 24 LTS: firebase 13 requires >=24.12 (Gatsby 5 needs >=18,
+# @testing-library/jest-dom 8 needs >=22). Kept in step with .nvmrc and
+# package.json engines.
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
