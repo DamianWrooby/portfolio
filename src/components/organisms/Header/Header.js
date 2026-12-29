@@ -2,7 +2,7 @@ import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import React, { useEffect, useRef } from 'react';
 import { Element } from 'react-scroll';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import FirstLayerImg from './BackgroundImages/FirstLayerImg';
 import SecondLayerBg from './BackgroundImages/SecondLayerBg';
@@ -123,6 +123,19 @@ const ColorSpan = styled.span`
 	color: ${({ theme }) => theme.neonBlue};
 `;
 
+// The robot and code-pattern layers must start hidden in CSS, not only via
+// GSAP: GSAP runs after hydration, and until then the server-rendered HTML
+// would show them on top of the first layer. Same properties GSAP's autoAlpha
+// sets, on the wrapper GSAP animates, so its inline styles take over from here.
+const hiddenUntilAnimated = css`
+	${({ $hiddenUntilAnimated }) =>
+		$hiddenUntilAnimated &&
+		css`
+			opacity: 0;
+			visibility: hidden;
+		`}
+`;
+
 const BackgroundWrapper = styled.div`
 	position: absolute !important;
 	left: -18%;
@@ -139,6 +152,7 @@ const BackgroundWrapper = styled.div`
 		background-size: contain;
 		background-attachment: fixed;
 	}
+	${hiddenUntilAnimated}
 `;
 
 const BackgroundWrapperCenter = styled.div`
@@ -157,6 +171,7 @@ const BackgroundWrapperCenter = styled.div`
 		background-size: contain;
 		background-attachment: fixed;
 	}
+	${hiddenUntilAnimated}
 `;
 
 const StyledFirsLayerImg = styled(FirstLayerImg)`
@@ -372,10 +387,10 @@ const Header = ({ lang }) => {
 					<BackgroundWrapper ref={firstLayerRef}>
 						<StyledFirsLayerImg />
 					</BackgroundWrapper>
-					<BackgroundWrapperCenter ref={secondLayerBgRef}>
+					<BackgroundWrapperCenter ref={secondLayerBgRef} $hiddenUntilAnimated>
 						<StyledSecondLayerBg />
 					</BackgroundWrapperCenter>
-					<BackgroundWrapper ref={secondLayerRef}>
+					<BackgroundWrapper ref={secondLayerRef} $hiddenUntilAnimated>
 						<StyledSecondLayerImg />
 					</BackgroundWrapper>
 					<HeaderBackground />
