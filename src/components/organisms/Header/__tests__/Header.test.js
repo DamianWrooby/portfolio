@@ -54,6 +54,13 @@ describe('Header hero layers before GSAP runs', () => {
 		},
 	);
 
+	it('dark backdrop behind the layers has its colour applied', () => {
+		// HeaderBackground is rendered right after the last image layer.
+		const backdrop = wrapperOf('second-layer').nextElementSibling;
+		expect(backdrop).toHaveStyleRule('background-color', '#040e18');
+		expect(backdrop).toHaveStyleRule('z-index', '-1');
+	});
+
 	it('first layer is visible from the start', () => {
 		const wrapper = wrapperOf('first-layer');
 		expect(wrapper).not.toHaveStyleRule('opacity', '0');
